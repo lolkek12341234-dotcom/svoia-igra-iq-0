@@ -1709,7 +1709,8 @@ body.dark-theme .archive-drop-target {
 /* ============ МОДАЛКА КАТЕГОРИЙ ============ */
 
 #cat-modal,
-#game-settings-modal {
+#game-settings-modal,
+#time-settings-modal {
     position: fixed;
     inset: 0;
     z-index: 200;
@@ -1903,4 +1904,31 @@ body.dark-theme .cat-row-active .cat-toggle-btn {
 body.dark-theme .cat-limit-note,
 body.dark-theme .cat-hint {
     color: #9aa0a6;
+}
+
+/* Ползунки настройки времени */
+.ts-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.ts-label {
+    min-width: 90px;
+    font-weight: 600;
+}
+
+.ts-val {
+    min-width: 62px;
+    font-weight: 700;
+    color: var(--red);
+    text-align: right;
+}
+
+.ts-slider {
+    flex: 1;
+    accent-color: var(--red);
+    height: 24px;
+    cursor: pointer;
 }

@@ -1180,9 +1180,32 @@ function updateQuestionValueDisplay() {
 // ТАЙМЕР
 // =====================================================
 
+// Настраиваемое время на ответ (сек) — хранится в браузере отдельно для каждой игры
+const TIMES_KEY_PREFIX = "svoya-igra-times-";
+const DEFAULT_TIMES = { 100: 60, 200: 50, 300: 40, 400: 30, 500: 20 };
+const TIME_MIN = 20;
+const TIME_MAX = 180;
+
+function getTimesKey() {
+    return TIMES_KEY_PREFIX + (currentGameMode || "default");
+}
+
+function getCustomTimes() {
+    try {
+        const raw = localStorage.getItem(getTimesKey());
+        if (!raw) return {};
+        const t = JSON.parse(raw);
+        return t && typeof t === "object" ? t : {};
+    } catch (e) {
+        return {};
+    }
+}
+
 function getTimeForPoints(points) {
-    const map = { 100: 60, 200: 50, 300: 40, 400: 30, 500: 20 };
-    return map[points] || 60;
+    const custom = getCustomTimes();
+    const v = Number(custom[String(points)]);
+    if (v >= TIME_MIN && v <= TIME_MAX) return v;
+    return DEFAULT_TIMES[points] || 60;
 }
 
 function startTimer(seconds) {
@@ -2495,6 +2518,93 @@ document.querySelectorAll('input[name="gs-turn-mode"]').forEach(function (radio)
 if (gameSettingsModal) {
     gameSettingsModal.addEventListener("click", function (e) {
         if (e.target === gameSettingsModal) closeGameSettings();
+    });
+}
+
+// Модалка настроек времени
+const timeSettingsModal = document.getElementById("time-settings-modal");
+const timeSettingsBtn = document.getElementById("time-settings-btn");
+const tsCloseBtn = document.getElementById("ts-close-btn");
+const tsResetBtn = document.getElementById("ts-reset-btn");
+const tsAll = document.getElementById("ts-all");
+const tsAllVal = document.getElementById("ts-all-val");
+const TS_POINTS = [100, 200, 300, 400, 500];
+
+function tsSlider(p) {
+    return document.getElementById("ts-" + p);
+}
+
+function tsValLabel(p) {
+    return document.getElementById("ts-" + p + "-val");
+}
+
+function saveCustomTimes() {
+    const t = {};
+    TS_POINTS.forEach(function (p) {
+        const s = tsSlider(p);
+        if (s) t[String(p)] = Number(s.value);
+    });
+    localStorage.setItem(getTimesKey(), JSON.stringify(t));
+}
+
+function refreshTimeUI() {
+    const custom = getCustomTimes();
+    TS_POINTS.forEach(function (p) {
+        const s = tsSlider(p);
+        const l = tsValLabel(p);
+        if (!s || !l) return;
+        let v = Number(custom[String(p)]);
+        if (!(v >= TIME_MIN && v <= TIME_MAX)) v = DEFAULT_TIMES[p];
+        s.value = v;
+        l.textContent = v + " сек";
+    });
+    if (tsAllVal) tsAllVal.textContent = "—";
+}
+
+function openTimeSettings() {
+    if (!timeSettingsModal) return;
+    refreshTimeUI();
+    timeSettingsModal.classList.remove("hidden");
+}
+
+function closeTimeSettings() {
+    if (timeSettingsModal) timeSettingsModal.classList.add("hidden");
+}
+
+if (timeSettingsBtn) timeSettingsBtn.addEventListener("click", openTimeSettings);
+if (tsCloseBtn) tsCloseBtn.addEventListener("click", closeTimeSettings);
+if (tsResetBtn) {
+    tsResetBtn.addEventListener("click", function () {
+        localStorage.removeItem(getTimesKey());
+        refreshTimeUI();
+    });
+}
+if (tsAll) {
+    // «Общее время» — применяет значение ко всем вопросам сразу
+    tsAll.addEventListener("input", function () {
+        const v = Number(tsAll.value);
+        if (tsAllVal) tsAllVal.textContent = v + " сек";
+        TS_POINTS.forEach(function (p) {
+            const s = tsSlider(p);
+            const l = tsValLabel(p);
+            if (s) s.value = v;
+            if (l) l.textContent = v + " сек";
+        });
+        saveCustomTimes();
+    });
+}
+TS_POINTS.forEach(function (p) {
+    const s = tsSlider(p);
+    if (!s) return;
+    s.addEventListener("input", function () {
+        const l = tsValLabel(p);
+        if (l) l.textContent = s.value + " сек";
+        saveCustomTimes();
+    });
+});
+if (timeSettingsModal) {
+    timeSettingsModal.addEventListener("click", function (e) {
+        if (e.target === timeSettingsModal) closeTimeSettings();
     });
 }
 

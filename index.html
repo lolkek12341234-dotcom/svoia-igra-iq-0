@@ -47,7 +47,7 @@
 
             <button type="button" class="game-select-btn game-select-btn--green" id="select-coordinator-btn">
                 <span class="game-select-title">Coordinator</span>
-                <span class="game-select-desc">В РАЗРАБОТКЕ!!!</span>
+                <span class="game-select-desc">Игра для координаторов</span>
             </button>
 
             <button type="button" class="game-select-btn game-select-btn--purple" id="select-watcher-btn">
@@ -247,6 +247,9 @@
                 <button type="button" id="cat-manage-btn" class="primary-button">
                     📂 Категории
                 </button>
+                <button type="button" id="time-settings-btn" class="primary-button">
+                    ⏱ Время
+                </button>
                 <button type="button" id="settings-reset-btn" class="reset-leaderboard-btn">
                     Сбросить к стандартным
                 </button>
@@ -327,6 +330,62 @@
             </div>
 
             <button type="button" id="gs-close-btn" class="primary-button">
+                Готово
+            </button>
+        </div>
+    </div>
+
+
+    <!-- МОДАЛКА НАСТРОЕК ВРЕМЕНИ -->
+    <div id="time-settings-modal" class="hidden">
+        <div class="modal-content cat-modal-content">
+            <h2>⏱ Время на ответ</h2>
+            <p class="cat-hint">От 20 до 180 секунд. Двинь «Общее время» — оно применится ко всем вопросам сразу, потом можно подкрутить каждый отдельно.</p>
+
+            <div class="gs-option">
+                <p class="gs-option-title">Общее время: <span class="ts-val" id="ts-all-val">—</span></p>
+                <input type="range" id="ts-all" class="ts-slider" min="20" max="180" step="5" value="60">
+            </div>
+
+            <div class="gs-option">
+                <p class="gs-option-title">По стоимости вопроса:</p>
+
+                <div class="ts-row">
+                    <span class="ts-label">100 баллов</span>
+                    <input type="range" id="ts-100" class="ts-slider" min="20" max="180" step="5">
+                    <span class="ts-val" id="ts-100-val"></span>
+                </div>
+
+                <div class="ts-row">
+                    <span class="ts-label">200 баллов</span>
+                    <input type="range" id="ts-200" class="ts-slider" min="20" max="180" step="5">
+                    <span class="ts-val" id="ts-200-val"></span>
+                </div>
+
+                <div class="ts-row">
+                    <span class="ts-label">300 баллов</span>
+                    <input type="range" id="ts-300" class="ts-slider" min="20" max="180" step="5">
+                    <span class="ts-val" id="ts-300-val"></span>
+                </div>
+
+                <div class="ts-row">
+                    <span class="ts-label">400 баллов</span>
+                    <input type="range" id="ts-400" class="ts-slider" min="20" max="180" step="5">
+                    <span class="ts-val" id="ts-400-val"></span>
+                </div>
+
+                <div class="ts-row">
+                    <span class="ts-label">500 баллов</span>
+                    <input type="range" id="ts-500" class="ts-slider" min="20" max="180" step="5">
+                    <span class="ts-val" id="ts-500-val"></span>
+                </div>
+            </div>
+
+            <button type="button" id="ts-reset-btn" class="reset-leaderboard-btn">
+                Сбросить к стандартным
+            </button>
+
+            <button type="button" id="ts-close-btn" class="primary-button">
                 Готово
             </button>
         </div>

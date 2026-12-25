@@ -1991,13 +1991,13 @@ body.dark-theme {
 }
 
 /* Сосульки на кнопках */
-.ny-icy { position: relative; }
+.ny-icy { position: relative; overflow: hidden; }
 .ny-icy::after {
     content: "";
     position: absolute;
     top: 0;
-    left: 7%;
-    right: 7%;
+    left: 0;
+    right: 0;
     height: 14px;
     background: linear-gradient(180deg, #f4faff 0%, #cfe7f8 35%, #9ec9e8 100%);
     clip-path: polygon(0 0, 100% 0, 100% 28%, 98% 28%, 96.2% 88%, 94.5% 28%, 88% 28%, 86.6% 52%, 85.2% 28%, 77% 28%, 75% 100%, 73% 28%, 63% 28%, 61.6% 50%, 60.2% 28%, 51% 28%, 49% 82%, 47% 28%, 37% 28%, 35.6% 55%, 34.2% 28%, 25% 28%, 23% 95%, 21% 28%, 13% 28%, 11.6% 58%, 10.2% 28%, 4.5% 28%, 3% 42%, 1.5% 28%, 0 28%);

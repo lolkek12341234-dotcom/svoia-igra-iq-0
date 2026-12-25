@@ -24,6 +24,65 @@
     <circle cx="1100" cy="300" r="6" fill="#ff3b30"/>
 </svg>
 
+    <!-- 🎄 Новогоднее оформление: подарки, гирлянда, снег -->
+    <div class="ny-gifts-bg" aria-hidden="true">
+        <svg style="display:none" aria-hidden="true">
+            <symbol id="ny-gift-shape" viewBox="0 0 64 64">
+                <ellipse cx="23" cy="15" rx="9" ry="6.5" fill="#ffd54f" transform="rotate(-28 23 15)"/>
+                <ellipse cx="41" cy="15" rx="9" ry="6.5" fill="#ffd54f" transform="rotate(28 41 15)"/>
+                <circle cx="32" cy="19" r="4" fill="#ffca28"/>
+                <rect x="7" y="21" width="50" height="11" rx="3" fill="#c62828"/>
+                <rect x="10" y="30" width="44" height="27" rx="3" fill="#e53935"/>
+                <rect x="28.5" y="21" width="7" height="36" fill="#ffd54f"/>
+            </symbol>
+        </svg>
+        <svg class="ny-gift-img" style="top:11%;left:3%;width:74px;transform:rotate(-8deg)"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="top:18%;right:4%;width:50px;transform:rotate(10deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(95deg);animation-delay:.6s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="top:42%;left:2%;width:44px;transform:rotate(6deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(190deg);animation-delay:1.1s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="top:52%;right:2.5%;width:86px;transform:rotate(-11deg);animation-delay:.3s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="bottom:16%;left:11%;width:56px;transform:rotate(4deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(140deg);animation-delay:1.5s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="bottom:9%;right:11%;width:66px;transform:rotate(7deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(255deg);animation-delay:.9s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="top:6%;left:44%;width:40px;transform:rotate(-5deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(60deg);animation-delay:1.9s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="bottom:6%;left:42%;width:92px;transform:rotate(-4deg);animation-delay:.2s"><use href="#ny-gift-shape"/></svg>
+        <svg class="ny-gift-img" style="bottom:34%;right:24%;width:38px;transform:rotate(12deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18)) hue-rotate(20deg);animation-delay:1.2s"><use href="#ny-gift-shape"/></svg>
+    </div>
+
+    <svg class="ny-garland" id="ny-garland" viewBox="0 0 1200 60" aria-hidden="true"></svg>
+    <script>
+    // Гирлянда: строится по ширине окна, чтобы лампочки нигде не обрезались
+    (function () {
+        var svg = document.getElementById("ny-garland");
+        if (!svg) return;
+        var COLORS = ["ny-c1", "ny-c2", "ny-c3", "ny-c4"];
+        function build() {
+            var w = window.innerWidth;
+            var SEG = 260;
+            var n = Math.ceil(w / SEG) + 1;
+            svg.setAttribute("viewBox", "0 0 " + w + " 60");
+            var d = "M-10,6";
+            for (var i = 0; i < n; i++) {
+                d += " Q" + (i * SEG + SEG / 2) + ",46 " + ((i + 1) * SEG) + ",6";
+            }
+            var html = '<path class="ny-wire" d="' + d + '" fill="none"/>';
+            var ci = 0;
+            for (var s = 0; s < n; s++) {
+                for (var k = 1; k <= 3; k++) {
+                    var t = k / 4;
+                    var x = s * SEG + SEG * t;
+                    var y = (1 - t) * (1 - t) * 6 + 2 * (1 - t) * t * 46 + t * t * 6;
+                    html += '<line class="ny-wire" x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 5) + '"/>'
+                          + '<circle class="ny-bulb ' + COLORS[ci % 4] + '" cx="' + x + '" cy="' + (y + 10) + '" r="6"/>';
+                    ci++;
+                }
+            }
+            svg.innerHTML = html;
+        }
+        window.addEventListener("resize", build);
+        build();
+    })();
+    </script>
+    <canvas id="ny-snow" aria-hidden="true"></canvas>
+
     <!-- ЭКРАН ВЫБОРА ИГРЫ -->
     <section id="select-screen" class="select-screen">
 
@@ -35,22 +94,22 @@
         <p class="select-subtitle">Выберите игру:</p>
 
         <div class="select-buttons">
-            <button type="button" class="game-select-btn" id="select-resolver-btn">
+            <button type="button" class="game-select-btn ny-icy" id="select-resolver-btn">
                 <span class="game-select-title">Resolver</span>
                 <span class="game-select-desc">Игра для резолверов</span>
             </button>
 
-            <button type="button" class="game-select-btn game-select-btn--blue" id="select-outsource-btn">
+            <button type="button" class="game-select-btn game-select-btn--blue ny-icy" id="select-outsource-btn">
                 <span class="game-select-title">Outsource-Resolver</span>
                 <span class="game-select-desc">Игра для аутсорс-резолверов</span>
             </button>
 
-            <button type="button" class="game-select-btn game-select-btn--green" id="select-coordinator-btn">
+            <button type="button" class="game-select-btn game-select-btn--green ny-icy" id="select-coordinator-btn">
                 <span class="game-select-title">Coordinator</span>
                 <span class="game-select-desc">Игра для координаторов</span>
             </button>
 
-            <button type="button" class="game-select-btn game-select-btn--purple" id="select-watcher-btn">
+            <button type="button" class="game-select-btn game-select-btn--purple ny-icy" id="select-watcher-btn">
                 <span class="game-select-title">Watcher</span>
                 <span class="game-select-desc">В РАЗРАБОТКЕ!!!</span>
             </button>
@@ -91,7 +150,7 @@
 
         <p>Выберете количество игроков.</p>
 
-            <button id="new-game-btn" class="primary-button">
+            <button id="new-game-btn" class="primary-button ny-icy">
                 Новая игра
             </button>
 
@@ -463,6 +522,54 @@
             document.head.appendChild(s);
         }
         tryCdn(0);
+    })();
+    </script>
+
+    <script>
+    // Новогодний снег (canvas поверх страницы)
+    (function () {
+        var canvas = document.getElementById("ny-snow");
+        if (!canvas) return;
+        var ctx = canvas.getContext("2d");
+        var flakes = [];
+        var COUNT = 110;
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+        for (var i = 0; i < COUNT; i++) {
+            flakes.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 1 + Math.random() * 2.8,
+                speed: 0.6 + Math.random() * 1.4,
+                phase: Math.random() * 6.28,
+                amp: 0.3 + Math.random() * 0.7
+            });
+        }
+        function snowColor() {
+            var v = getComputedStyle(document.body).getPropertyValue("--ny-snow");
+            return v ? v.trim() : "rgba(255,255,255,.9)";
+        }
+        function tick() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = snowColor();
+            var t = Date.now() / 1000;
+            for (var i = 0; i < flakes.length; i++) {
+                var f = flakes[i];
+                f.y += f.speed;
+                f.x += Math.sin(t * 1.2 + f.phase) * f.amp * 0.4;
+                if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+                if (f.x > canvas.width + 5) { f.x = -5; } else if (f.x < -5) { f.x = canvas.width + 5; }
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+                ctx.fill();
+            }
+            requestAnimationFrame(tick);
+        }
+        tick();
     })();
     </script>
 </body>
